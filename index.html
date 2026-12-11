@@ -222,6 +222,9 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
 .ti .ask{grid-column:2;grid-row:1/span 2;align-self:center;font-size:12px;color:var(--fg);white-space:nowrap}
 .ti a{color:var(--blue);font-size:13px}
 @media (max-width:640px){.ti{grid-template-columns:1fr}.ti .ask{grid-column:1;grid-row:auto}}
+.hist{grid-column:1/-1;margin-top:6px}.hist summary{cursor:pointer;color:var(--blue);font-size:12px}
+.hist ol{list-style:none;margin:8px 0 0;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;max-height:360px;overflow:auto}
+.hist li{font-size:13px;line-height:1.45;padding:4px 0;color:var(--text)}.hist li.k{color:var(--fg)}.hist li em{font-style:normal;font-size:11px;color:var(--mute);margin-right:6px}
 </style>
 </head>
 <body>
@@ -531,7 +534,19 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
         const next = document.createElement('div'); next.className = 'next';
         if (r.email && r.email.includes('@')) { const m = document.createElement('a'); m.className = 'mail'; m.href = 'mailto:' + r.email; m.textContent = r.email; next.append(m); }
         if (r.next) { const p = document.createElement('p'); p.textContent = r.next; next.append(p); }
-        row.append(who, said, next); g.append(row);
+        row.append(who, said, next);
+        if (r.h && ((r.h.msgs && r.h.msgs.length) || (r.h.sent && r.h.sent.length))) {
+          const d = document.createElement('details'); d.className = 'hist';
+          const n = (r.h.msgs || []).length;
+          d.innerHTML = '<summary>Conversation (' + (n || r.h.sent.length) + ' messages)' + (r.h.url ? ' · <a href="' + esc(r.h.url) + '" target="_blank" rel="noopener">open in Instagram</a>' : '') + '</summary>';
+          const ol = document.createElement('ol');
+          const lines = n ? r.h.msgs : r.h.sent.map((x) => 'KYLE: ' + x[1]);
+          lines.forEach((m) => { const li = document.createElement('li'); const k = /^KYLE:/.test(m); li.className = k ? 'k' : '';
+            li.innerHTML = '<em>' + (k ? 'You' : esc(r.brand)) + '</em>' + esc(m.replace(/^(KYLE|THEM):\s*/, '')); ol.append(li); });
+          if (n && r.h.sent && r.h.sent.length) { const li = document.createElement('li'); li.innerHTML = '<em>Opener sent</em>' + esc(r.h.sent.map((x) => x[0]).join(', ')); ol.prepend(li); }
+          d.append(ol); row.append(d);
+        }
+        g.append(row);
       });
       host.append(g);
     });
