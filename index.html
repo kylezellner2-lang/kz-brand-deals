@@ -233,6 +233,13 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
 .msg{white-space:pre-wrap;font-size:13px;line-height:1.5;color:var(--fg);padding:12px 14px;border:1px solid var(--line2);border-radius:10px}
 .meta{font-size:12px;color:var(--mute);margin-bottom:6px}.note{font-size:13px;color:var(--yellow);margin-top:8px}.tbody a{color:var(--blue);font-size:13px}
 @media (max-width:640px){.ti2>summary{grid-template-columns:1fr}.ti2>summary .ask{grid-column:1;grid-row:auto}}
+.dk{border:1px solid var(--line2);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.dk-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.dk-h b{font-size:16px;color:var(--fg);font-weight:600}
+.dk-s{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--line2);color:var(--fg)}.dk-s.wait{background:var(--green);color:#000}
+.dk-u{font-size:12px;color:var(--mute)}.dk-open{margin-left:auto;font-size:13px;color:var(--blue)}
+.dk details{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}.dk summary{cursor:pointer;font-size:13px;color:var(--fg)}
+.em{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line2);border-radius:10px}.em .mh{font-size:11px;color:var(--mute);margin-bottom:6px}
+.em .mb{white-space:pre-wrap;font-size:13px;line-height:1.5;color:var(--text)}.em.us{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -259,6 +266,7 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="perf" aria-selected="true">Performance</button>
       <button class="tab" role="tab" data-tab="replies" aria-selected="false">Replies<em class="num" id="reply-count">0</em></button>
+      <button class="tab" role="tab" data-tab="decks" aria-selected="false">Decks<em class="num" id="deck-count">0</em></button>
     </nav>
     <div class="filters" id="filters"></div>
 
@@ -290,6 +298,7 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
     </section>
 
     <section class="view" id="view-replies"><div id="groups"></div></section>
+    <section class="view" id="view-decks"><div id="decks"></div></section>
   </div>
 </div>
 <div class="tip" id="tip"></div>
@@ -370,7 +379,8 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
   document.querySelectorAll('.tab').forEach((t) => { t.onclick = () => {
     state.tab = t.dataset.tab;
     document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t));
-    $('view-perf').classList.toggle('on', state.tab === 'perf'); $('view-replies').classList.toggle('on', state.tab === 'replies');
+    $('view-perf').classList.toggle('on', state.tab === 'perf'); $('view-replies').classList.toggle('on', state.tab === 'replies'); $('view-decks').classList.toggle('on', state.tab === 'decks'); $('filters').style.display = state.tab === 'decks' ? 'none' : '';
+    if (state.tab === 'decks') { drawDecks(); return; }
     drawFilters(); state.tab === 'perf' ? drawPerf(false) : drawReplies();
   }; });
 
@@ -566,6 +576,19 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
   document.addEventListener('pointermove', showTip); document.addEventListener('pointerdown', showTip);
   document.addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
 
+  function drawDecks() {
+    const ds = data.decks || []; const host = $('decks'); host.innerHTML = '';
+    const isUs = (f) => /kylezellner|triibetalents/i.test(f);
+    ds.forEach((d) => {
+      const c = document.createElement('div'); c.className = 'dk';
+      let h = '<div class="dk-h"><b>' + esc(d.name) + '</b><span class="dk-s' + (/waiting/i.test(d.status) ? ' wait' : '') + '">' + esc(d.status) + '</span><span class="dk-u">Deck updated ' + esc(d.updated || '') + '</span><a class="dk-open" href="' + esc(d.link) + '" target="_blank" rel="noopener">Open deck ↗</a></div>';
+      const ig = d.ig; const im = ig ? (ig.msgs && ig.msgs.length ? ig.msgs : (ig.sent || []).map((x) => 'KYLE: ' + x[1])) : [];
+      if (im.length) h += '<details><summary>Instagram DMs (' + im.length + ')' + (ig.url ? ' · <a href="' + esc(ig.url) + '" target="_blank" rel="noopener">open in Instagram</a>' : '') + '</summary>' + im.map((m) => { const k = /^KYLE:/.test(m); return '<div class="em' + (k ? ' us' : '') + '"><div class="mh">' + (k ? 'You' : esc(d.name)) + '</div><div class="mb">' + esc(m.replace(/^(KYLE|THEM):\s*/, '')) + '</div></div>'; }).join('') + '</details>';
+      (d.email || []).forEach((t) => { h += '<details><summary>Email: ' + esc(t.subject || '(no subject)') + ' (' + t.msgs.length + ') · ' + esc(t.account) + ' inbox</summary>' + t.msgs.map((m) => '<div class="em' + (isUs(m.from) ? ' us' : '') + '"><div class="mh">' + esc(m.from) + ' → ' + esc(m.to) + ' · ' + esc(m.date) + '</div><div class="mb">' + esc(m.body || '(no text)') + '</div></div>').join('') + '</details>'; });
+      if (!im.length && !(d.email || []).length) h += '<p class="dk-u" style="margin-top:8px">No DMs or emails found yet (sent by form or not sent).</p>';
+      c.innerHTML = h; host.append(c);
+    });
+  }
   function drawToday() {
     const t = data.today; const el = $('today'); if (!t || !t.groups) return;
     const n = t.groups.reduce((a, g) => a + (g.name.startsWith('Coming') || g.name.startsWith('Together') ? 0 : g.items.length), 0);
@@ -579,7 +602,7 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
           return body ? '<details class="ti2">' + head + '<div class="tbody">' + body + '</div></details>' : '<div class="ti"><b>' + esc(i.t) + '</b>' + (i.ask ? '<span class="ask">' + esc(i.ask) + '</span>' : '') + '<p>' + esc(i.d) + '</p></div>'; }).join('') + '</div>').join('');
     el.style.display = '';
   }
-  drawFilters(); drawPerf(true); drawTracks(); drawFollow(); drawToday();
+  drawFilters(); drawPerf(true); drawTracks(); drawFollow(); drawToday(); $('deck-count').textContent = (data.decks || []).length;
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (state.tab === 'perf') drawPerf(false); }, 150); });
 })();
 </script>
