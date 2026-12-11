@@ -213,6 +213,15 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
   .who{display:flex;align-items:baseline;gap:8px}.who b{flex:none;max-width:60%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.today{margin:0 0 40px;padding:20px 22px;border:1px solid var(--line2);border-radius:14px}
+.today>h2{font-size:20px;font-weight:600;color:var(--fg)}.today>.sub{color:var(--mute);font-size:12px;margin:4px 0 14px}
+.tg{margin-top:16px}.tg h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--fg);margin-bottom:6px}
+.tg h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ti{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:9px 0;border-top:1px solid var(--line2)}
+.ti b{color:var(--fg);font-weight:600;font-size:14px}.ti p{color:var(--mute);font-size:13px;grid-column:1}
+.ti .ask{grid-column:2;grid-row:1/span 2;align-self:center;font-size:12px;color:var(--fg);white-space:nowrap}
+.ti a{color:var(--blue);font-size:13px}
+@media (max-width:640px){.ti{grid-template-columns:1fr}.ti .ask{grid-column:1;grid-row:auto}}
 </style>
 </head>
 <body>
@@ -243,6 +252,7 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
     <div class="filters" id="filters"></div>
 
     <section class="view on" id="view-perf">
+      <div class="today" id="today" style="display:none"></div>
       <p class="summary" id="summary"></p>
       <div class="kpis">
         <div class="kpi"><label>DMs sent</label><strong data-k="sent">0</strong><span id="k-sent-sub"></span></div>
@@ -533,7 +543,16 @@ h1{margin-top:8px;color:var(--fg);font-size:30px;font-weight:500;letter-spacing:
   document.addEventListener('pointermove', showTip); document.addEventListener('pointerdown', showTip);
   document.addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
 
-  drawFilters(); drawPerf(true); drawTracks(); drawFollow();
+  function drawToday() {
+    const t = data.today; const el = $('today'); if (!t || !t.groups) return;
+    const n = t.groups.reduce((a, g) => a + (g.name.startsWith('Coming') || g.name.startsWith('Together') ? 0 : g.items.length), 0);
+    el.innerHTML = '<h2>Needs you today: ' + n + '</h2><p class="sub">Updated ' + esc(t.updated || '') + '. Answer in the terminal, e.g. "send Vastnaut, Hedin".</p>' +
+      t.groups.map((g) => '<div class="tg"><h3 style="--c:' + g.c + '"><i></i>' + esc(g.name) + '</h3>' + g.items.map((i) =>
+        '<div class="ti"><b>' + esc(i.t) + '</b>' + (i.ask ? '<span class="ask">' + esc(i.ask) + '</span>' : '') + '<p>' + esc(i.d) +
+        (i.link ? ' <a href="' + esc(i.link) + '" target="_blank" rel="noopener">Open deck</a>' : '') + '</p></div>').join('') + '</div>').join('');
+    el.style.display = '';
+  }
+  drawFilters(); drawPerf(true); drawTracks(); drawFollow(); drawToday();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (state.tab === 'perf') drawPerf(false); }, 150); });
 })();
 </script>
