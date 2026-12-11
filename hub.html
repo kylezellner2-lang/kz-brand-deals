@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#121212;--hover:#191919;--line:#1e1e1e;--line2:#2a2a2a;--fg:#f4f4f2;--text:#cfcfca;--dim:#84847f;--acc:#d4f65a;--acc-bg:rgba(212,246,90,.1);--fd:"Inter Tight","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--gut:clamp(20px,5vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);font-size:15px;line-height:1.55;color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* frame */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);background:rgba(10,10,10,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.mark{font-family:var(--fd);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.mark span{color:var(--dim);margin-left:10px;letter-spacing:.08em}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);transition:color .15s,background .15s}
+.nav a:hover{color:var(--fg)}.nav a.on{color:var(--fg);background:var(--hover)}
+main{max-width:920px;margin:0 auto;padding:clamp(36px,7vw,84px) var(--gut) 140px}
+main.wide{max-width:1240px}
+.view{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(40px,7.4vw,76px);line-height:1;letter-spacing:-.035em;color:var(--fg);margin-top:14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{margin-top:18px;font-size:17px;color:var(--dim);max-width:34rem}
+h2{font-family:var(--fd);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:56px 0 6px;display:flex;align-items:center;gap:10px}
+h2 b{font-weight:500;color:var(--fg);background:var(--hover);border-radius:99px;padding:1px 9px;letter-spacing:0;font-size:12px}
+
+/* rows */
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:12px;transition:background .15s;width:calc(100% + 24px);text-align:left}
+.row:hover{background:var(--card)}
+.mono{width:44px;height:44px;border-radius:12px;background:var(--hover);display:grid;place-items:center;font-family:var(--fd);font-weight:600;font-size:15px;color:var(--fg);letter-spacing:-.01em}
+.row .t{font-family:var(--fd);font-weight:600;font-size:17px;color:var(--fg);letter-spacing:-.01em}
+.row .d{font-size:14px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.row .r{display:flex;align-items:center;gap:12px;color:var(--dim)}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;white-space:nowrap;background:var(--hover);color:var(--text)}
+.pill.you{background:var(--acc-bg);color:var(--acc)}.pill.deal{background:#f4f4f2;color:#0a0a0a}.pill.parked{color:var(--dim)}
+.plain{grid-template-columns:44px minmax(0,1fr);cursor:default}.plain:hover{background:none}
+.plain .d{-webkit-line-clamp:3}
+.ask{margin-top:4px;font-size:13px;color:var(--acc)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.tile{padding:22px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .15s,transform .15s;display:block}
+.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
+.tile strong{display:block;font-family:var(--fd);font-weight:600;font-size:40px;line-height:1;color:var(--fg);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:10px;font-size:13px;color:var(--dim)}
+.quiet{margin-top:8px}.quiet li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}.quiet li b{font-weight:500;color:var(--text);margin-right:8px}
+
+/* filters */
+.chips{position:sticky;top:61px;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:14px var(--gut);margin:32px calc(var(--gut) * -1) 4px;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;color:var(--dim);white-space:nowrap;transition:all .15s}
+.chip:hover{color:var(--fg)}.chip.on{background:var(--fg);border-color:var(--fg);color:#0a0a0a}
+.chip i{font-style:normal;opacity:.6;margin-left:6px}
+
+/* brand page */
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);padding:6px 0;transition:color .15s}.back:hover{color:var(--fg)}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:22px}
+.bh h1{margin:0;font-size:clamp(38px,6vw,64px);width:100%}
+.bh a.lnk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--dim);transition:color .15s}.bh a.lnk:hover{color:var(--fg)}
+.bh a.lnk svg{width:15px;height:15px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-top:34px}
+.tabs button{padding:12px 0;font-size:15px;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tabs button:hover{color:var(--fg)}.tabs button.on{color:var(--fg);border-color:var(--fg)}
+.cols{display:grid;gap:48px;margin-top:8px}
+.pane{display:none;padding-top:28px}.pane.on{display:block;animation:in .3s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:1040px){
+  .cols{grid-template-columns:minmax(0,1fr) 400px}
+  .tabs .t-next{display:none}
+  #p-next{display:block!important;position:sticky;top:96px;align-self:start;padding-top:36px}
+}
+/* timeline */
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:30px 0 14px}
+.sec:first-child{margin-top:0}.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec a{letter-spacing:0;text-transform:none;color:var(--text);display:inline-flex;gap:5px;align-items:center}.sec a svg{width:13px;height:13px}
+.sec svg{width:15px;height:15px}
+.msg{max-width:min(82%,560px);margin:6px 0;padding:11px 15px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content}
+.msg.me{margin-left:auto;background:var(--acc-bg);border-color:transparent}
+.msg small{display:block;font-size:11px;color:var(--dim);margin-bottom:3px;letter-spacing:.02em}
+.mail{margin:10px 0;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mail.me{border-color:rgba(212,246,90,.28)}
+.mail header{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim);margin-bottom:10px}
+.mail header b{font-weight:500;color:var(--fg)}
+.mail .body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;color:var(--text);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.mail.open .body{display:block}
+.more{margin-top:10px;font-size:13px;color:var(--dim)}.more:hover{color:var(--fg)}
+.empty{padding:44px 24px;border:1px dashed var(--line2);border-radius:16px;text-align:center;color:var(--dim);font-size:14px}
+/* deck */
+.deckframe{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;aspect-ratio:16/10;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.deckframe iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:700px){.deckframe{aspect-ratio:9/15}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .15s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:#0a0a0a}.btn.pri:hover{background:#e0ff6e}
+.btn.sec2{border:1px solid var(--line2);color:var(--fg)}.btn.sec2:hover{border-color:#444;background:var(--card)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* next step */
+.next{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.next .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.next .what{margin-top:10px;font-size:15px;color:var(--text)}
+.route{margin-top:18px;font-size:13px;color:var(--dim);line-height:1.7}.route b{font-weight:500;color:var(--fg)}
+.letter{margin-top:12px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;color:var(--fg);max-height:340px;overflow:auto}
+.flag{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--hover);font-size:13.5px;color:var(--fg)}
+.fine{margin-top:12px;font-size:12px;color:var(--dim)}
+.lock{display:grid;place-items:center;min-height:70vh;text-align:center;color:var(--dim)}
+/* phone */
+.tabbar{display:none}
+@media (max-width:700px){
+  .nav{display:none}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;padding:8px 24px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;font-size:11px;color:var(--dim)}.tabbar a.on{color:var(--fg)}
+  .tabbar svg{width:22px;height:22px}
+  .tiles{grid-template-columns:1fr 1fr 1fr;gap:8px}.tile{padding:16px 12px}.tile strong{font-size:30px}.tile span{font-size:12px}
+  .row{grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:14px 12px}.mono{width:40px;height:40px}
+  .row .r .pill{display:none}.row.b .r .pill{display:inline-block}
+  .chips{top:57px}.tabs{gap:22px}.msg{max-width:88%}
+}
+@media (prefers-reduced-motion:reduce){.view,.pane.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="mark" data-go="home" href="#">KZ<span>Outreach</span></a>
+  <nav class="nav"><a data-go="home" href="#">Home</a><a data-go="brands" href="#">Brands</a></nav>
+</div>
+<main id="app"></main>
+<nav class="tabbar">
+  <a data-go="home" href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a data-go="brands" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Brands</a>
+</nav>
+<script>
+(async () => {
+  const app = document.getElementById('app');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), (c) => c.charCodeAt(0));
+  const P = () => new URLSearchParams(location.hash.slice(1));
+  let k = P().get('k'); if (k) store.set('bd-k', k); else k = store.get('bd-k');
+  const locked = () => { app.innerHTML = '<div class="lock"><div><p class="eyebrow">Private</p><h1>Open this from your saved link.</h1></div></div>'; };
+  if (!k) return locked();
+  let hub;
+  try {
+    const enc = await (await fetch('data.json?' + Date.now(), { cache: 'no-store' })).json();
+    const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+    hub = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct)))).hub;
+  } catch (e) { return locked(); }
+  if (!hub || !hub.brands) return locked();
+
+  const I = {
+    chev: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
+    ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    ig: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+    mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    note: '<svg viewBox="0 0 24 24"><path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/></svg>',
+    send: '<svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>'
+  };
+  const LAB = { you: 'Waiting on you', them: 'Waiting on them', deal: 'Deal', parked: 'Parked' };
+  const mono = (n) => esc((n.match(/[A-Za-z0-9]/g) || ['?']).slice(0, 1).join('').toUpperCase() + ((n.split(/\s+/)[1] || '').match(/[A-Za-z0-9]/) || [''])[0].toUpperCase());
+  const byId = (id) => hub.brands.find((b) => b.id === id);
+  const count = (s) => hub.brands.filter((b) => b.status === s).length;
+  const go = (v, extra) => { const p = P(); p.delete('k'); p.set('v', v); ['f', 't'].forEach((x) => p.delete(x)); Object.entries(extra || {}).forEach(([a, b]) => p.set(a, b)); location.hash = p.toString(); };
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go, g.dataset.f ? { f: g.dataset.f } : g.dataset.t ? { t: g.dataset.t } : null); window.scrollTo(0, 0); return; }
+    const m = e.target.closest('.more'); if (m) { const c = m.closest('.mail'); c.classList.toggle('open'); m.textContent = c.classList.contains('open') ? 'Show less' : 'Show the full email'; }
+  });
+
+  function home() {
+    const groups = {}; hub.home.forEach((i) => (groups[i.group] = groups[i.group] || []).push(i));
+    const n = hub.home.length;
+    let h = '<div class="view"><p class="eyebrow">' + esc(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</p>' +
+      '<h1>' + (n ? '<em>' + n + '</em> ' + (n === 1 ? 'thing needs' : 'things need') + ' you.' : 'Nothing needs you.') + '</h1>' +
+      '<p class="sub">Everything else is moving on its own. Tap one to see the conversation, the deck and exactly what goes out.</p>';
+    Object.entries(groups).forEach(([name, items]) => {
+      h += '<h2>' + esc(name) + '<b>' + items.length + '</b></h2>';
+      items.forEach((i) => {
+        h += i.brand
+          ? '<a class="row" href="#" data-go="b:' + esc(i.brand) + '" data-t="next"><span class="mono">' + mono(i.t) + '</span><span><span class="t">' + esc(i.t) + '</span><span class="d">' + esc(i.d) + '</span></span><span class="r">' + I.chev + '</span></a>'
+          : '<div class="row plain"><span class="mono">' + mono(i.t) + '</span><span><span class="t">' + esc(i.t) + '</span><span class="d">' + esc(i.d) + '</span>' + (i.ask ? '<span class="ask">' + esc(i.ask) + '</span>' : '') + '</span></div>';
+      });
+    });
+    h += '<h2>Moving without you</h2><div class="tiles">' +
+      '<a class="tile" href="#" data-go="brands" data-f="them"><strong>' + count('them') + '</strong><span>Waiting on them</span></a>' +
+      '<a class="tile" href="#" data-go="brands" data-f="deal"><strong>' + count('deal') + '</strong><span>Deals</span></a>' +
+      '<a class="tile" href="#" data-go="brands" data-f="all"><strong>' + hub.brands.filter((b) => b.deck).length + '</strong><span>Decks live</span></a></div>';
+    if (hub.coming.length) h += '<h2>Coming to you</h2><ul class="quiet">' + hub.coming.map((c) => '<li><b>' + esc(c.t) + '</b>' + esc(c.d) + '</li>').join('') + '</ul>';
+    return h + '</div>';
+  }
+
+  function brands(f) {
+    f = f || 'all';
+    const list = hub.brands.filter((b) => f === 'all' || b.status === f);
+    let h = '<div class="view"><p class="eyebrow">' + hub.brands.length + ' brands</p><h1>Brands</h1><div class="chips">' +
+      [['all', 'All', hub.brands.length], ['you', LAB.you, count('you')], ['them', LAB.them, count('them')], ['deal', 'Deals', count('deal')], ['parked', LAB.parked, count('parked')]]
+        .map(([id, l, c]) => '<a class="chip' + (f === id ? ' on' : '') + '" href="#" data-go="brands" data-f="' + id + '">' + l + '<i>' + c + '</i></a>').join('') + '</div>';
+    h += list.length ? list.map((b) => '<a class="row b" href="#" data-go="b:' + esc(b.id) + '"><span class="mono">' + mono(b.name) + '</span><span><span class="t">' + esc(b.name) + '</span><span class="d">' + esc(b.next || '') + '</span></span><span class="r"><span class="pill ' + b.status + '">' + LAB[b.status] + '</span>' + I.chev + '</span></a>').join('')
+      : '<div class="empty" style="margin-top:24px">Nothing here right now.</div>';
+    return h + '</div>';
+  }
+
+  function timeline(b) {
+    if (!b.tl.length) return '<div class="empty">No messages yet. ' + (b.said ? esc(b.said) : 'This one went out by form, or has not been sent.') + '</div>';
+    return b.tl.map((s) => {
+      const head = s.ch === 'Instagram' ? I.ig + 'Instagram' + (s.url ? ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">open thread ' + I.ext + '</a>' : '')
+        : s.ch === 'Email' ? I.mail + 'Email · ' + esc(s.subject || '') : I.note + 'Summary';
+      const body = s.items.map((m, i) => s.ch === 'Email'
+        ? '<div class="mail' + (m.me ? ' me' : '') + '"><header><b>' + esc(m.me ? 'You' : m.who) + '</b><span>' + esc(m.date || '') + '</span></header><div class="body">' + esc(m.text || '(no text)') + '</div>' + ((m.text || '').length > 520 ? '<button class="more">Show the full email</button>' : '') + '</div>'
+        : '<div class="msg' + (m.me ? ' me' : '') + '">' + (!m.me && (i === 0 || s.items[i - 1].me) ? '<small>' + esc(m.who || b.name) + '</small>' : '') + esc(m.text) + '</div>').join('');
+      return '<div class="sec">' + head + '</div>' + body;
+    }).join('');
+  }
+
+  function nextStep(b) {
+    let h = '<div class="next"><p class="lab">Next step</p>';
+    if (b.send) {
+      const s = b.send, body = 'Claude, send the approved ' + b.name + ' message from data/brand-intel/needs-you.json (check it first, deck must be live).';
+      h += '<p class="what">' + esc(b.next) + '</p><p class="route"><b>' + esc(s.from) + '</b><br>to <b>' + esc(s.to) + '</b>' + (s.subject ? '<br>Subject: <b>' + esc(s.subject) + '</b>' : '') + '</p>' +
+        '<div class="letter">' + esc(s.body) + '</div>' + (b.note ? '<div class="flag">' + esc(b.note) + '</div>' : '') +
+        '<div class="btns"><a class="btn pri" href="sms:' + esc(hub.textline) + '&body=' + encodeURIComponent(body) + '">' + I.send + 'Approve &amp; send</a>' +
+        (b.deck ? '<a class="btn sec2" href="' + esc(b.deck.link) + '" target="_blank" rel="noopener">Open deck</a>' : '') + '</div>' +
+        '<p class="fine">Approve opens a text to Claude. Nothing sends until that text goes.</p>';
+    } else {
+      h += '<p class="what">' + esc(b.next || 'Nothing to do.') + '</p>' + (b.nextDate ? '<p class="route">Check back <b>' + esc(b.nextDate) + '</b></p>' : '') +
+        (b.deck ? '<div class="btns"><a class="btn sec2" href="' + esc(b.deck.link) + '" target="_blank" rel="noopener">Open deck</a></div>' : '');
+    }
+    return h + '</div>';
+  }
+
+  function brand(id, tab) {
+    const b = byId(id); if (!b) return brands();
+    tab = tab || 'convo';
+    if (tab === 'deck' && !b.deck) tab = 'convo';
+    const T = [['convo', 'Conversation'], b.deck ? ['deck', 'Deck'] : null, ['next', 'Next step']].filter(Boolean);
+    return '<div class="view"><a class="back" href="#" data-go="brands">' + I.back + 'Brands</a>' +
+      '<div class="bh"><span class="pill ' + b.status + '">' + LAB[b.status] + '</span>' +
+      (b.handle ? '<a class="lnk" href="https://www.instagram.com/' + encodeURIComponent(b.handle) + '/" target="_blank" rel="noopener">' + I.ig + '@' + esc(b.handle) + '</a>' : '') +
+      (b.deck ? '<a class="lnk" href="' + esc(b.deck.link) + '" target="_blank" rel="noopener">' + I.ext + 'Deck' + (b.deck.updated ? ', updated ' + esc(b.deck.updated) : '') + '</a>' : '') +
+      '<h1>' + esc(b.name) + '</h1></div>' +
+      '<div class="tabs">' + T.map(([t, l]) => '<button class="t-' + t + (t === tab ? ' on' : '') + '" data-go="b:' + esc(b.id) + '" data-t="' + t + '">' + l + '</button>').join('') + '</div>' +
+      '<div class="cols"><div><div class="pane' + (tab === 'convo' ? ' on' : '') + '">' + timeline(b) + '</div>' +
+      (b.deck ? '<div class="pane' + (tab === 'deck' ? ' on' : '') + '">' + (tab === 'deck' ? '<div class="deckframe"><iframe src="' + esc(b.deck.link) + '" loading="lazy" title="Deck"></iframe></div><div class="btns"><a class="btn sec2" href="' + esc(b.deck.link) + '" target="_blank" rel="noopener">' + I.ext + 'Open full screen</a></div>' : '') + '</div>' : '') +
+      '</div><div class="pane' + (tab === 'next' ? ' on' : '') + '" id="p-next">' + nextStep(b) + '</div></div></div>';
+  }
+
+  function render() {
+    const p = P(), v = p.get('v') || 'home';
+    const wide = v.startsWith('b:');
+    app.className = wide ? 'wide' : '';
+    let t = p.get('t');
+    if (wide && t === 'next' && matchMedia('(min-width:1040px)').matches) t = 'convo';
+    app.innerHTML = wide ? brand(v.slice(2), t) : v === 'brands' ? brands(p.get('f')) : home();
+    document.querySelectorAll('.nav a,.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.go === (wide ? 'brands' : v)));
+    document.title = wide && byId(v.slice(2)) ? byId(v.slice(2)).name + ' · Outreach' : 'Outreach';
+  }
+  addEventListener('hashchange', render); render();
+})();
+</script>
+</body>
+</html>
